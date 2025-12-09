@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Enhanced shadows for better depth */
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  * {
+    /* Smooth transitions for interactive elements */
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* Better text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid #16a34a;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Enhanced Print Styles for Beautiful Recipe Printing */
+@media print {
+
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only print content */
+  .print-content,
+  .print-content * {
+    visibility: visible;
+  }
+
+  .print-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+
+  /* Hide non-essential elements */
+  .no-print,
+  header,
+  nav,
+  footer,
+  button,
+  .subscribe-card {
+    display: none !important;
+  }
+
+  /* Optimize images for print */
+  .print-content img {
+    max-width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+  }
+
+  /* Typography for print */
+  .print-content h1 {
+    font-size: 24pt;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+  }
+
+  .print-content h2 {
+    font-size: 18pt;
+    margin-top: 16pt;
+    margin-bottom: 8pt;
+    page-break-after: avoid;
+  }
+
+  .print-content h3 {
+    font-size: 14pt;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+  }
+
+  .print-content p,
+  .print-content li {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Avoid breaking inside important sections */
+  .print-content .ingredients,
+  .print-content .directions,
+  .print-content .nutrition {
+    page-break-inside: avoid;
+  }
+
+  /* List styling */
+  .print-content ul,
+  .print-content ol {
+    margin-left: 20pt;
+  }
+
+  .print-content li {
+    margin-bottom: 6pt;
+  }
+
+  /* Table styling for nutrition info */
+  .print-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12pt 0;
+  }
+
+  .print-content th,
+  .print-content td {
+    border: 1px solid #000;
+    padding: 6pt;
+    text-align: left;
+  }
+
+  /* Remove shadows and transitions for print */
+  .print-content * {
+    box-shadow: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* Ensure black text on white background */
+  .print-content {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+}
+
+/* Toast Animation */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
